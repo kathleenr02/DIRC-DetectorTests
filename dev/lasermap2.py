@@ -14,17 +14,22 @@ import matplotlib.gridspec as gridspec
 # USER PARAMETERS
 # ----------------------------
 # base_dir = "/scratch2/data/Photek-12-11-2025__13_13"
-base_dir = "/scratch2/data/Photek-14-11-2025__15_40" # CHANGE THIS to your data folder *will also make an output folder with this name*
+# base_dir = "/scratch2/data/Photek-14-11-2025__15_40"
+base_dir = "/scratch2/data/Photek_1mm-20-11-2025__09_54"
 
-max_events = int(1e3)     # limit per channel
+
+
+max_events = int(900)     # limit per channel
 min_total_peaks = 5      # minimum signals required to consider a channel
-n_waveforms = 100         # number of waveforms to overlay per channel
+n_waveforms = 300         # number of waveforms to overlay per channel
 top_k = 3                 # top channels to show in overlay
-slice_start, slice_stop = 350, 600 # sample range for peak search
+slice_start, slice_stop = 400, 600 # sample range for peak search
+xmin, xmax = 75, 140
+ymin, ymax = 55, 120
 
 # Fixed grid bounds for heatmap
-x_grid = np.arange(80, 80+64 + 2, 2)  # 80, 82, ..., 140
-y_grid = np.arange(87, 87+32 + 2, 2)
+x_grid = np.arange(xmin, xmax + 1, 1)  
+y_grid = np.arange(ymin, ymax + 1, 1)
 
 # ----------------------------
 # HELPER FUNCTIONS
@@ -86,7 +91,6 @@ def load_waveforms_caen(path, max_events=None):
         return np.empty((0, 1024))
     return np.vstack(wfs)
 
-
 def process_channel(args):
     """
     Process a single channel file: load waveforms, baseline subtract,
@@ -101,13 +105,15 @@ def process_channel(args):
     wfs = wfs - wfs[:, :10].mean(axis=1, keepdims=True)
 
     # slice for peak search
-    wfs_slice = -wfs[:, slice_start:slice_stop]   # invert for minima
+    wfs_slice = -wfs[:, slice_start:slice_stop]  # invert for minima
     wfs_slice_sm = gaussian_filter1d(wfs_slice, sigma=2, axis=1)
 
     n_events = wfs.shape[0]
     n_peaks_list = []
     peak_indices_list = []
     peak_heights_list = []
+
+    all_peak_heights = []  # List to accumulate all peak heights
 
     for evt in range(n_events):
         peaks, props = find_peaks(
@@ -119,9 +125,22 @@ def process_channel(args):
         global_peaks = peaks + slice_start
         n_peaks_list.append(len(global_peaks))
         peak_indices_list.append(global_peaks)
-        peak_heights_list.append(props.get('peak_heights'))
+        peak_heights = props.get('peak_heights', [])
+        peak_heights_list.append(peak_heights)
+
+        # Accumulate all peak heights across events
+        all_peak_heights.extend(peak_heights)
 
     total_peaks = sum(n_peaks_list)
+
+    # Calculate average peak height from all events
+    if all_peak_heights:
+        average_peak_height = np.mean(all_peak_heights)
+    else:
+        average_peak_height = 0
+
+    if total_peaks > 5:
+        print(f"Processed x={x}, y={y}, ch={ch}: total_peaks={total_peaks}, average_peak_height={average_peak_height}")
 
     return {
         'x': x,
@@ -131,8 +150,10 @@ def process_channel(args):
         'n_peaks_list': n_peaks_list,
         'peak_indices_list': peak_indices_list,
         'peak_heights_list': peak_heights_list,
-        'total_peaks': total_peaks
+        'total_peaks': total_peaks,
+        'average_peak_height': average_peak_height
     }
+
 
 # ----------------------------
 # DISCOVER FILES
@@ -176,7 +197,6 @@ def process_position(pos):
 
     results.sort(key=lambda r: r['total_peaks'], reverse=True)
     top_channels = results[:top_k]
-
     # ----------------------------
     # PLOT SUMMARY
     # ----------------------------
@@ -191,6 +211,7 @@ def process_position(pos):
     ax_hist = fig.add_subplot(gs[:, 0])
     ch_labels = [r['ch'] for r in results]
     totals = [r['total_peaks'] for r in results]
+    heights = [r['average_peak_height'] for r in results]
     ax_hist.bar(ch_labels, totals, width=0.8)
     ax_hist.set_xticks(range(32))
     ax_hist.set_xlabel("Channel")
@@ -216,7 +237,8 @@ def process_position(pos):
     if len(top_channels) > 0:
         top_ch = top_channels[0]['ch']
         top_total_peaks = top_channels[0]['total_peaks']
-        return (x, y, top_ch, top_total_peaks)
+        top_heights = top_channels[0]['average_peak_height']
+        return (x, y, top_ch, top_total_peaks, top_heights)
     else:
         return None
 
@@ -229,14 +251,16 @@ from tqdm import tqdm
 positions = list(grouped_positions.keys())
 
 heatmap = {}
+heatmap2 = {}
 
 
 with Pool(processes=cpu_count()) as pool:
     for res in tqdm(pool.imap_unordered(process_position, positions), total=len(positions)):
         if res:
-            x, y, ch, total_peaks = res
+            x, y, ch, total_peaks, average_peak_height = res
             if total_peaks >= min_total_peaks:   # only positions with enough signals
                 heatmap[(x, y)] = (ch, total_peaks)
+                heatmap2[(x, y)] = (ch, average_peak_height)
 
 
 # ----------------------------
@@ -247,6 +271,8 @@ with Pool(processes=cpu_count()) as pool:
 
 signal_grid = np.zeros((len(y_grid)-1, len(x_grid)-1))
 ch_grid = np.full((len(y_grid)-1, len(x_grid)-1), -1, dtype=int)
+signal_grid2 = np.zeros((len(y_grid)-1, len(x_grid)-1))
+ch_grid2 = np.full((len(y_grid)-1, len(x_grid)-1), -1, dtype=int)
 
 # Fill in grid only if signal >= min_total_peaks
 for (x_val, y_val), (ch_val, sig_val) in heatmap.items():
@@ -256,9 +282,17 @@ for (x_val, y_val), (ch_val, sig_val) in heatmap.items():
         if 0 <= ix < signal_grid.shape[1] and 0 <= iy < signal_grid.shape[0]:
             signal_grid[iy, ix] = sig_val
             ch_grid[iy, ix] = ch_val
+for (x_val, y_val), (ch_val, sig_val) in heatmap2.items():
+    if sig_val >= min_total_peaks:
+        ix = np.searchsorted(x_grid, x_val) - 1
+        iy = np.searchsorted(y_grid, y_val) - 1
+        if 0 <= ix < signal_grid2.shape[1] and 0 <= iy < signal_grid2.shape[0]:
+            signal_grid2[iy, ix] = sig_val
+            ch_grid2[iy, ix] = ch_val
+
 
 # Plot
-plt.figure(figsize=(10, 8))
+plt.figure(figsize=(18, 16))
 mesh = plt.pcolormesh(
     x_grid, y_grid, signal_grid,
     cmap='viridis',
@@ -276,7 +310,7 @@ for iy in range(signal_grid.shape[0]):
                 x_text, y_text, str(ch_grid[iy, ix]),
                 color='white',
                 ha='center', va='center',
-                fontsize=8, fontweight='bold'
+                fontsize=4, fontweight='bold'
             )
 
 plt.xlabel("Laser X (mm)")
@@ -284,6 +318,38 @@ plt.ylabel("Laser Y (mm)")
 plt.title("Total signals heatmap with top channel labels")
 plt.gca().set_aspect('equal')
 plt.gca().invert_yaxis()
-plt.savefig(f"heatmap_total_signals_fixedgrid.png")
+plt.savefig(f"heatmap_total_signals.png")
 plt.close()
-print(f"Heatmap saved as heatmap_total_signals_fixedgrid.png")
+print(f"Heatmap saved as heatmap_total_signals.png")
+
+
+# Plot 2
+plt.figure(figsize=(20, 16))
+mesh = plt.pcolormesh(
+    x_grid, y_grid, signal_grid2,
+    cmap='viridis',
+    shading='auto',
+)
+plt.colorbar(mesh, label="Average peak height", fraction=0.046, pad=0.04)
+
+# Overlay channel labels
+for iy in range(signal_grid2.shape[0]):
+    for ix in range(signal_grid2.shape[1]):
+        if ch_grid2[iy, ix] != -1:
+            x_text = (x_grid[ix] + x_grid[ix+1]) / 2
+            y_text = (y_grid[iy] + y_grid[iy+1]) / 2
+            plt.text(
+                x_text, y_text, str(ch_grid2[iy, ix]),
+                color='white',
+                ha='center', va='center',
+                fontsize=4
+            )
+
+plt.xlabel("Laser X (mm)")
+plt.ylabel("Laser Y (mm)")
+plt.title("Peak height heatmap with top channel labels")
+plt.gca().set_aspect('equal')
+plt.gca().invert_yaxis()
+plt.savefig(f"heatmap_peak_height.png")
+plt.close()
+print(f"Heatmap saved as heatmap_peak_height.png")

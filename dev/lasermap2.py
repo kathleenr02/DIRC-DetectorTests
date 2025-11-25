@@ -15,7 +15,7 @@ import matplotlib.gridspec as gridspec
 # ----------------------------
 # base_dir = "/scratch2/data/Photek-12-11-2025__13_13"
 # base_dir = "/scratch2/data/Photek-14-11-2025__15_40"
-base_dir = "/scratch2/data/Photek_1mm-20-11-2025__09_54"
+base_dir = "/scratch2/data/Photek_1mm-20-11-2025__16_07"
 
 
 
@@ -252,6 +252,7 @@ positions = list(grouped_positions.keys())
 
 heatmap = {}
 heatmap2 = {}
+gainheatmap = {}
 
 
 with Pool(processes=cpu_count()) as pool:
@@ -292,7 +293,7 @@ for (x_val, y_val), (ch_val, sig_val) in heatmap2.items():
 
 
 # Plot
-plt.figure(figsize=(18, 16))
+plt.figure(figsize=(14, 14))
 mesh = plt.pcolormesh(
     x_grid, y_grid, signal_grid,
     cmap='viridis',
@@ -310,7 +311,7 @@ for iy in range(signal_grid.shape[0]):
                 x_text, y_text, str(ch_grid[iy, ix]),
                 color='white',
                 ha='center', va='center',
-                fontsize=4, fontweight='bold'
+                fontsize=5, fontweight='bold'
             )
 
 plt.xlabel("Laser X (mm)")
@@ -324,7 +325,7 @@ print(f"Heatmap saved as heatmap_total_signals.png")
 
 
 # Plot 2
-plt.figure(figsize=(20, 16))
+plt.figure(figsize=(14, 14))
 mesh = plt.pcolormesh(
     x_grid, y_grid, signal_grid2,
     cmap='viridis',
@@ -342,7 +343,7 @@ for iy in range(signal_grid2.shape[0]):
                 x_text, y_text, str(ch_grid2[iy, ix]),
                 color='white',
                 ha='center', va='center',
-                fontsize=4
+                fontsize=6, fontweight='bold'
             )
 
 plt.xlabel("Laser X (mm)")

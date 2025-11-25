@@ -15,7 +15,7 @@
 
 PATHTOBINARIES=/home/nptest/MCP_Scan
 
-DataDirectory=/scratch2/data/Photek/
+DataDirectory=/scratch2/data/Photek_1mm
 
 
 function wait_while_file() {
@@ -73,12 +73,12 @@ wait_for_readiness
 
 # both motors should standing at home
 
-offseth=80.0           # horizental offset in mm
-steph=2.00              # horizental step size in mm
-maxh=64.0               # max horizontal travel range in mm
-offsetv=87.00           # vertical offset in mm
-stepv=2.00              # vertical step size in mm
-maxv=32.0               # max vertical travel range in mm
+offseth=103.0           # horizental offset in mm
+steph=1.00              # horizental step size in mm
+maxh=32.0               # max horizontal travel range in mm
+offsetv=75.00           # vertical offset in mm
+stepv=1.00              # vertical step size in mm
+maxv=18.0               # max vertical travel range in mm
 #events=10000
 recordTime=10000        # time to run per event in ms
 

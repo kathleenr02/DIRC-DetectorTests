@@ -7,6 +7,10 @@
 /dev/gaincurve_2/
 /dev/home/nptest/
 
+*png
+If
+git
+run
 
 ##################################
 ### Common ignores ###
@@ -32,6 +36,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+logfile*
 
 # Runtime / lock / env
 .env
@@ -158,3 +163,4 @@ local.properties
 *.local
 
 # End of file
+logfile.gz

@@ -1,4 +1,4 @@
-# DIRC Detector Tests 🔬
+# DIRC Detector Tests
 
 Comprehensive testing and analysis framework for MCP-PMT detectors used in DIRC (Detection of Internally Reflected Cherenkov light) systems.
 
@@ -60,7 +60,7 @@ DIRC-DetectorTests/
 
 **Hardware**:
 - MCP-PMT detector
-- CAEN digitizer (V1742 or DT5742)
+- CAEN digitizer or Oscilloscope for readout
 - High voltage power supply
 - Laser system with trigger output
 - XY translation stage and controller
@@ -110,11 +110,11 @@ DIRC-DetectorTests/
    # Open LaserScan.ipynb and run first cells
    ```
 
-### Running Your First Test
+### Running Tests
 
 1. **Review safety procedures**: Read [test-procedures.md](docs/test-procedures.md) Safety First section
 
-2. **Configure scan parameters** in `MCP_Scan.bash`:
+2. Scan scipt: **Configure scan parameters** in `MCP_Scan.bash`:
    ```bash
    X_MIN=0
    X_MAX=50
@@ -123,18 +123,16 @@ DIRC-DetectorTests/
    STEP=2
    EVENTS_PER_POS=5000
    ```
-
-3. **Run position scan**:
+   
+   **Run position scan**:
    ```bash
    ./MCP_Scan.bash
    ```
 
-4. **Analyze data** with `LaserScan.ipynb`:
+3. **Data analysis**. e.g. with `LaserScan.ipynb`:
    - Open notebook in Jupyter
    - Set data path to your scan directory
    - Run all cells to generate heatmaps
-
-5. **Review results** and export plots
 
 See [test-procedures.md](docs/test-procedures.md) for detailed procedures.
 
@@ -146,11 +144,13 @@ See [test-procedures.md](docs/test-procedures.md) for detailed procedures.
 | **Gain Curve** | Manual + `Photek_gaincurve.ipynb` | Characterize gain vs HV | 1-2 hrs | [Test Procedures](docs/test-procedures.md#photek-gain-curve-measurement) |
 | **Timing Analysis** | `dev/fit_timing.ipynb` | Analyze timing resolution | Variable | [Analysis Guide](docs/analysis-guide.md) |
 | **Charge Distribution** | `dev/fit_charge.ipynb` | Analyze charge distributions | Variable | [Analysis Guide](docs/analysis-guide.md) |
+... more to come.
 
 ## Data Management
 
 ### Data Organization
 
+Data is kept either on the scratch or work disks.
 Organize test data with consistent structure:
 
 ```

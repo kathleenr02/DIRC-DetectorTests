@@ -164,7 +164,7 @@ data/
 
 ### Backup Procedure
 
-**Critical**: Back up all test data immediately after acquisition!
+We should likey establish backup/long term storage solutions.
 
 1. **Immediate** (same day): Copy to local RAID storage
 2. **Short-term** (within 1 week): Copy to network storage
@@ -174,14 +174,14 @@ See [test-procedures.md](docs/test-procedures.md#data-archiving) for detailed gu
 
 ### Data Formats
 
-- **Raw waveforms**: CAEN binary format (convert with `wavedump2csv.py`)
-- **Processed data**: HDF5 (recommended) or CSV
+- **Raw waveforms**: CAEN ASCII format (convert with `wavedump2csv.py`) (binary is possible but not currently working with the scan)
+- **Processed data**: HDF5 (recommended) or CSV or ROOT file.
 - **Plots**: PNG (for documentation) and PDF (for publications)
 - **Metadata**: Plain text README files
 
 ## Contributing
 
-We welcome contributions from all team members! Please follow our workflow:
+We welcome contributions - please follow our workflow:
 
 ### Quick Contribution Guide
 
@@ -210,7 +210,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
 
 ## Documentation
 
-Comprehensive documentation is available in the `docs/` directory:
+Comprehensive documentation should be kept up to date and made available in the `docs/` directory:
 
 ### For Users
 
@@ -222,7 +222,7 @@ Comprehensive documentation is available in the `docs/` directory:
   - Emergency procedures
 
 - **[Analysis Guide](docs/analysis-guide.md)** 📊
-  - Jupyter notebook usage
+  - Jupyter notebook/script usage
   - Data processing workflows
   - Utility functions reference
   - Troubleshooting common issues
@@ -288,31 +288,9 @@ Use **GitHub Issues** to plan and track work:
 - Create issues for tests, analysis tasks, bugs, features
 - Use **labels** to categorize (priority, type, component)
 - Organize with **milestones** for test campaigns
-- Assign issues to team members
+- Assign issues to team members/self
 
-### Development Workflow
-
-1. **Plan**: Create issue describing the task
-2. **Branch**: Create feature/test branch from `dev`
-3. **Work**: Make changes, commit regularly
-4. **Test**: Verify changes work as expected
-5. **Document**: Update relevant documentation
-6. **Review**: Create PR and request review
-7. **Merge**: Merge to `dev` after approval
-8. **Close**: Close related issues
-
-### Test Workflow
-
-1. **Plan**: Create test issue with parameters and goals
-2. **Setup**: Assemble and verify hardware
-3. **Safety**: Complete safety checklist
-4. **Run**: Execute test procedure
-5. **Verify**: Check data quality immediately
-6. **Backup**: Archive data to multiple locations
-7. **Analyze**: Process data with notebooks
-8. **Document**: Update logs, create results issue
-9. **Review**: Present results to team
-
+- 
 ## Team and Contact
 
 ### Team Members
@@ -321,14 +299,14 @@ Use **GitHub Issues** to plan and track work:
 
 | Role | Name | Email | Responsibilities |
 |------|------|-------|------------------|
-| Lab Manager | [Name] | [email] | Overall coordination |
+| Project lead | Rachel Montgomery | rachel.montgomery@glasgow.ac.uk | Overall coordination |
 | Hardware Lead | [Name] | [email] | Equipment setup and maintenance |
 | Analysis Lead | [Name] | [email] | Data analysis and software |
 | Safety Officer | [Name] | [email] | Safety procedures and training |
 
 ### Contact Information
 
-- **Lab**: ⚠️ TODO
+- **Lab**: Room 417
 - **Email**: ⚠️ TODO
 - **GitHub**: https://github.com/NHPGlasgow/DIRC-DetectorTests
 
@@ -374,15 +352,13 @@ GitHub repository, https://github.com/NHPGlasgow/DIRC-DetectorTests (Year)
 
 1. **Digitizer not found**:
    - Check USB/Ethernet connection
-   - Verify drivers installed: `lsusb` (Linux) or Device Manager (Windows)
    - Try different USB port
    - See [hardware troubleshooting](docs/hardware-setup.md#hardware-troubleshooting-guide)
 
 2. **No signal from detector**:
-   - Verify HV is applied and at correct voltage
+   - Verify HV is applied and at correct voltage and on.
    - Check signal cable connections
    - Verify laser is firing
-   - Lower digitizer trigger threshold
    - See [test procedures troubleshooting](docs/test-procedures.md#troubleshooting)
 
 3. **Notebook errors**:

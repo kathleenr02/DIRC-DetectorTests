@@ -1,6 +1,6 @@
-# Contributing to DIRC Detector Tests 🤝
+# Contributing to DIRC Detector Tests
 
-Thank you for your interest in contributing to the DIRC Detector Tests repository! This guide will help you contribute effectively to our detector testing and analysis workflow.
+This guide will help you contribute effectively to our detector testing and analysis workflow.
 
 ## Table of Contents
 - [How to Report Issues](#how-to-report-issues)
@@ -15,11 +15,11 @@ Thank you for your interest in contributing to the DIRC Detector Tests repositor
 
 ## How to Report Issues
 
-We use GitHub Issues to track tasks, bugs, test planning, and documentation improvements. Before creating a new issue, please search existing issues to avoid duplicates.
+We are implementing GitHub Issues to track tasks, bugs, test planning, and documentation improvements. Before creating a new issue, please search existing issues.
 
 ### Issue Types
 
-**1. Hardware Test** 🔬
+**1. Hardware Test**
 - Planning a new detector test
 - Requesting specific measurements
 - Hardware setup modifications
@@ -30,7 +30,7 @@ We use GitHub Issues to track tasks, bugs, test planning, and documentation impr
 Brief description of the test to be performed
 
 ## Detector
-- Model: [e.g., MCP-A]
+- Model: [e.g., Photek MCP]
 - Serial Number: [S/N]
 - Previous tests: [Links to related issues]
 
@@ -50,7 +50,7 @@ Any special safety considerations for this test
 Any other relevant information
 ```
 
-**2. Data Analysis** 📊
+**2. Data Analysis**
 - Request for data analysis
 - Questions about analysis methods
 - Issues with analysis notebooks
@@ -99,8 +99,9 @@ What actually happened
 
 ## Environment
 - OS: [e.g., Ubuntu 22.04, Windows 11, macOS 13]
+- Computer: [e.g. np-test, npc1, np-tau, home-machine]
 - Python version: [e.g., 3.10.5]
-- Notebook: [e.g., LaserScan.ipynb]
+- Notebook/script: [e.g., LaserScan.ipynb]
 - Error message: [full error traceback if applicable]
 
 ## Additional Context
@@ -167,23 +168,23 @@ Use labels to categorize and prioritize issues. You can apply multiple labels to
 
 | Label | Description |
 |-------|-------------|
-| `type: hardware-test` 🔬 | Detector testing tasks |
-| `type: analysis` 📊 | Data analysis work |
+| `type: hardware-test` | Detector testing tasks |
+| `type: analysis` | Data analysis work |
 | `type: bug` 🐛 | Something isn't working |
-| `type: documentation` 📝 | Documentation improvements |
-| `type: feature` ✨ | New feature or capability |
-| `type: maintenance` 🔧 | Routine maintenance, calibration |
-| `type: question` ❓ | Questions or clarifications |
+| `type: documentation` | Documentation improvements |
+| `type: feature` | New feature or capability |
+| `type: maintenance` | Routine maintenance, calibration |
+| `type: question` | Questions or clarifications |
 
 ### Status Labels
 
 | Label | Description |
 |-------|-------------|
-| `status: planned` 📋 | Approved, not yet started |
-| `status: in-progress` 🚧 | Currently being worked on |
-| `status: on-hold` ⏸️ | Paused, waiting for something |
-| `status: needs-review` 👀 | Ready for review |
-| `status: completed` ✅ | Done and verified |
+| `status: planned` | Approved, not yet started |
+| `status: in-progress` | Currently being worked on |
+| `status: on-hold` | Paused, waiting for something |
+| `status: needs-review` | Ready for review |
+| `status: completed` | Done and verified |
 
 ### Component Labels
 

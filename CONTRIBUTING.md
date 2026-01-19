@@ -3,10 +3,12 @@
 This guide will help you contribute effectively to our detector testing and analysis workflow.
 At this point it is assumed you have already cloned the repository and your environment has username and email assigned to git. 
 
-To check your current git config and repository type:
+To check your current git config:
 ```bash
 git config list
 ```
+You will also see information about the current git repository if relevant for the current directory.
+
 
 If not please configure using the following:
 ```bash

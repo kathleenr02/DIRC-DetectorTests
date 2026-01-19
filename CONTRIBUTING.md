@@ -3,6 +3,11 @@
 This guide will help you contribute effectively to our detector testing and analysis workflow.
 At this point it is assumed you have already cloned the repository and your environment has username and email assigned to git. 
 
+To check your current git config and repository type:
+```bash
+git config list
+```
+
 If not please configure using the following:
 ```bash
 git config --global user.name "[firstname lastname]"

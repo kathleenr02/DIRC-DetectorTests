@@ -1,6 +1,15 @@
 # Contributing to DIRC Detector Tests
 
 This guide will help you contribute effectively to our detector testing and analysis workflow.
+At this point it is assumed you have already cloned the repository and your environment has username and email assigned to git. 
+
+If not please configure using the following:
+```bash
+git config --global user.name "[firstname lastname]"
+git config --global user.email "[valid email]"
+
+git clone https://github.com/NHPGlasgow/DIRC-DetectorTests
+```
 
 ## Table of Contents
 - [How to Report Issues](#how-to-report-issues)

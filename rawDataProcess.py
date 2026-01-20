@@ -220,7 +220,7 @@ def process_single_file(args):
         file_id=file_id,
         threshold=-2,
         keep_waveform=True,
-        max_events=100,
+        max_events=5000,
     )
 
 def write_root(events, output_path):
@@ -235,6 +235,7 @@ def write_root(events, output_path):
     laser_y       = np.zeros(1, np.float32) # laser y position
     min_value_adcu     = np.zeros(1, np.float32) # minimum value in waveform (ADC units)
     min_value_mV     = np.zeros(1, np.float32) # minimum value in waveform (mV)
+    integral    = np.zeros(1, np.float32) # integral of pulse (V*s)
     peaktime_s     = np.zeros(1, np.float32) # peak time in seconds
 
     waveform = ROOT.std.vector("float")()
@@ -246,6 +247,7 @@ def write_root(events, output_path):
     t.Branch("laser_y", laser_y, "laser_y/F")
     t.Branch("min_value_adcu", min_value_adcu, "min_value_adcu/F")
     t.Branch("min_value_mV", min_value_mV, "min_value_mV/F")
+    t.Branch("integral", integral, "integral/F")
     t.Branch("peaktime_s", peaktime_s, "peaktime_s/F")
     t.Branch("waveform", waveform)
 
@@ -257,6 +259,7 @@ def write_root(events, output_path):
         laser_y[0] = ev["laser_y"]
         min_value_adcu[0] = ev["min_value_adcu"]
         min_value_mV[0] = ev["min_value_mV"]
+        integral[0] = ev["integral"]
         peaktime_s[0] = ev["peaktime_s"]
 
         waveform.clear()

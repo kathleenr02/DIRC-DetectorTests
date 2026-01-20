@@ -18,6 +18,6 @@
   "mcp_voltage": -2400,
   "max_events_per_file": 100,
   "output_file": "laser_scanout_test.root",
-  "window_start": 100,
-  "window_end": 900
+  "window_start": 330,
+  "window_end": 420
 }

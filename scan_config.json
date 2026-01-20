@@ -1,0 +1,23 @@
+// scan_config.json
+// possible configuration parameters for laser scan
+// waveform_length: Length of the waveform in samples
+// v_range: Voltage range of the ADC in volts
+// adc_bits: Number of bits of the ADC
+// sample_rate: Sampling rate in Hz
+// mcp_voltage: Voltage applied to the MCP in volts
+// max_events_per_file: Maximum number of events to store in each output file
+// output_file: Name of the output file
+// window_start: Start of the analysis window in samples
+// window_end: End of the analysis window in samples
+
+{
+  "waveform_length": 1024,
+  "v_range": 1.0,
+  "adc_bits": 12,
+  "sample_rate": 5e9,
+  "mcp_voltage": -2400,
+  "max_events_per_file": 100,
+  "output_file": "laser_scanout_test.root",
+  "window_start": 330,
+  "window_end": 420
+}
